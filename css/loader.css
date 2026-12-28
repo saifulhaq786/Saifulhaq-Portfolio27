@@ -31,8 +31,8 @@ body.is-loading .hud-stage-pill {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(1rem, 2.8vh, 1.85rem);
-  padding: clamp(1.2rem, 3.6vw, 2.2rem) 0;
+  gap: clamp(0.95rem, 2.2vh, 1.45rem);
+  padding: clamp(2rem, 5vh, 3.6rem) 0 clamp(1.4rem, 3.5vh, 2.2rem);
   overflow: hidden;
   /* Translucent frosted glass so the live Iron Man 3D model glows & blurs behind */
   background:
@@ -75,8 +75,9 @@ body.is-loading .hud-stage-pill {
   position: relative;
   width: 128vw;
   max-width: none;
-  padding: clamp(1.1rem, 2.8vw, 2rem) 18vw;
-  transform: rotate(-6deg);
+  margin-bottom: clamp(2.6rem, 6vw, 5.2rem);
+  padding: clamp(1rem, 2.4vw, 1.75rem) 18vw;
+  transform: rotate(-4.5deg);
   background: linear-gradient(110deg, #FFE082 0%, #FF9F43 38%, #FF5942 74%, #E0342E 100%);
   color: #1A0604;
   border-top: 4px solid #FFF8F0;
@@ -113,7 +114,7 @@ body.is-loading .hud-stage-pill {
 }
 
 .cave-popup-card:hover {
-  transform: rotate(-4deg) scale(1.02);
+  transform: rotate(-2.8deg) scale(1.02);
   box-shadow:
     0 16px 0 #E0342E,
     0 -10px 0 #F0FCFF,
@@ -123,15 +124,15 @@ body.is-loading .hud-stage-pill {
 @keyframes ribbonPopIn {
   0% {
     opacity: 0;
-    transform: rotate(-12deg) scaleX(0.6) translateY(28px);
+    transform: rotate(-10deg) scaleX(0.6) translateY(-18px);
   }
   70% {
     opacity: 1;
-    transform: rotate(-5deg) scaleX(1.03) translateY(-3px);
+    transform: rotate(-3.5deg) scaleX(1.03) translateY(-4px);
   }
   100% {
     opacity: 1;
-    transform: rotate(-6deg) scaleX(1) translateY(0);
+    transform: rotate(-4.5deg) scaleX(1) translateY(0);
   }
 }
 
@@ -407,14 +408,15 @@ body.is-loading .hud-stage-pill {
 @media (max-width: 600px) {
   .cave-popup-card {
     width: 136vw;
-    padding: 1rem 20vw;
-    transform: rotate(-4deg);
+    margin-bottom: clamp(2rem, 8vw, 3.2rem);
+    padding: 0.95rem 20vw;
+    transform: rotate(-3deg);
     border-top-width: 3px;
     border-bottom-width: 3px;
   }
 
   .cave-popup-card:hover {
-    transform: rotate(-3deg) scale(1.01);
+    transform: rotate(-2deg) scale(1.01);
   }
 }
 
