@@ -120,59 +120,51 @@ function initBackgroundMusic() {
   return { play };
 }
 
-function initArcLoader({ audioCtrl, ironManBg, embers }) {
-  const loader = document.getElementById("arc-loader");
-  const trigger = document.getElementById("arc-reactor-trigger");
+function initCaveLoader({ audioCtrl, ironManBg, embers }) {
+  const loader = document.getElementById("cave-loader");
+  const hammer = document.getElementById("mjolnir-trigger");
   const muteBtn = document.getElementById("loader-mute-enter");
   const prompt = document.getElementById("loader-prompt");
   const bar = document.getElementById("loader-progress-bar");
-  const track = document.getElementById("loader-progress-track");
-  const arcIframe = document.getElementById("arc-reactor-iframe");
 
-  if (!loader || !trigger) {
+  if (!loader) {
     document.body.classList.remove("is-loading");
     embers.start();
     return { markReady: () => {} };
   }
 
-  let pct = 0.08;
-  let isReady = false;
+  const AUTO_ENTER_MS = 6000;
+  const startTime = performance.now();
   let launched = false;
 
-  const progressTimer = setInterval(() => {
-    if (isReady) {
-      clearInterval(progressTimer);
+  const tickId = setInterval(() => {
+    if (launched) {
+      clearInterval(tickId);
       return;
     }
-    pct = Math.min(0.9, pct + (0.92 - pct) * 0.08);
-    if (bar) bar.style.transform = `scaleX(${pct.toFixed(3)})`;
-  }, 180);
+    const elapsed = performance.now() - startTime;
+    const remain = Math.max(0, AUTO_ENTER_MS - elapsed);
+    const ratio = remain / AUTO_ENTER_MS;
 
-  function markReady(ok = true) {
-    if (isReady || launched) return;
-    isReady = true;
-    clearInterval(progressTimer);
-    if (bar) bar.style.transform = "scaleX(1)";
-    if (track) track.style.opacity = "0";
-    loader.classList.add("is-ready");
-    trigger.disabled = false;
+    if (bar) bar.style.transform = `scaleX(${ratio.toFixed(3)})`;
     if (prompt) {
-      prompt.textContent = ok
-        ? "Click the Arc Reactor to play sound & launch"
-        : "Suit systems online — click Arc Reactor to launch";
+      const secs = Math.ceil(remain / 1000);
+      prompt.textContent = secs > 0 ? `Auto-entering silently in ${secs}s…` : "Launching…";
     }
-  }
 
-  // Safety timeout so users are never stuck if Sketchfab is slow or offline
-  const safetyTimer = setTimeout(() => markReady(false), 8500);
+    if (remain <= 0) {
+      clearInterval(tickId);
+      launch(false);
+    }
+  }, 120);
 
-  async function launch(withSound) {
-    if (!isReady || launched) return;
+  function launch(withSound) {
+    if (launched) return;
     launched = true;
-    clearTimeout(safetyTimer);
-    clearInterval(progressTimer);
+    clearInterval(tickId);
 
     if (withSound) {
+      loader.classList.add("is-flash");
       audioCtrl.play();
     }
 
@@ -182,16 +174,14 @@ function initArcLoader({ audioCtrl, ironManBg, embers }) {
     embers.start();
 
     setTimeout(() => {
-      // Remove Arc Reactor iframe completely so zero extra WebGL context remains!
-      if (arcIframe) arcIframe.src = "about:blank";
       loader.remove();
-    }, 680);
+    }, 540);
   }
 
-  trigger.addEventListener("click", () => launch(true));
+  if (hammer) hammer.addEventListener("click", () => launch(true));
   if (muteBtn) muteBtn.addEventListener("click", () => launch(false));
 
-  return { markReady };
+  return { markReady: () => {} };
 }
 
 function initPilotSwitcher() {
@@ -384,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
     onReady: (ok) => loaderCtrl.markReady(ok),
     onAuraChange: (aura) => embers.setAura(aura)
   });
-  loaderCtrl = initArcLoader({ audioCtrl, ironManBg, embers });
+  loaderCtrl = initCaveLoader({ audioCtrl, ironManBg, embers });
   initOrbitToggle(ironManBg);
   initHeroTilt();
   initSparkCursor();

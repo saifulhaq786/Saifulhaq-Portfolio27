@@ -937,3 +937,58 @@ dialog::backdrop {
     gap: 1.8rem;
   }
 }
+
+/* Mobile & narrow-phone polish (320px - 600px) */
+@media (max-width: 600px) {
+  .header-inner {
+    gap: 0.5rem;
+    padding-inline: 0.85rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
+  .hud-orbit-btn,
+  .hud-audio-btn {
+    min-height: 36px;
+    padding: 0 0.55rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .menu-toggle {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .hud-orbit-btn .orbit-label,
+  .hud-audio-btn .audio-label {
+    display: none;
+  }
+
+  .hud-orbit-btn,
+  .hud-audio-btn {
+    min-width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+}

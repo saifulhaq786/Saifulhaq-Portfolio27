@@ -1,0 +1,166 @@
+/* ==========================================================================
+   INFINITE HORIZONTAL CERTIFICATION & PLATFORM LOOP CAROUSEL
+   Pure GPU translate3d(-50%, 0, 0) seamless marquee with pause-on-hover.
+   ========================================================================== */
+
+.cred-marquee-band {
+  position: relative;
+  z-index: var(--z-base);
+  padding-block: clamp(1.4rem, 3vw, 2.2rem);
+  border-top: 1px solid rgba(255, 224, 130, 0.2);
+  border-bottom: 1px solid rgba(255, 224, 130, 0.2);
+  background:
+    linear-gradient(90deg, rgba(224, 52, 46, 0.14) 0%, rgba(44, 16, 10, 0.72) 25%, rgba(44, 16, 10, 0.72) 75%, rgba(255, 159, 67, 0.16) 100%);
+  overflow: hidden;
+}
+
+.marquee-kicker {
+  text-align: center;
+  margin-bottom: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  padding-inline: 1rem;
+}
+
+.marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding-block: 0.25rem;
+  will-change: transform;
+  animation: marqueeLoop 28s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLoop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.78rem;
+  padding: 0.72rem 1.2rem;
+  min-height: 58px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 130, 0.34);
+  background: linear-gradient(145deg, rgba(64, 22, 13, 0.86) 0%, rgba(28, 10, 7, 0.92) 100%);
+  color: var(--ink-primary);
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  transition: transform 200ms var(--ease-armor), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.badge-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 224, 130, 0.22);
+}
+
+.badge-logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 248, 240, 0.08);
+  flex-shrink: 0;
+}
+
+.badge-logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+.badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.badge-title {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-primary);
+}
+
+.badge-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+/* Brand accent borders */
+.badge-pill.brand-aws { border-color: rgba(255, 153, 0, 0.48); }
+.badge-pill.brand-sf { border-color: rgba(0, 161, 224, 0.5); }
+.badge-pill.brand-mongo { border-color: rgba(0, 237, 100, 0.44); }
+.badge-pill.brand-oracle { border-color: rgba(248, 0, 0, 0.48); }
+.badge-pill.brand-github { border-color: rgba(240, 252, 255, 0.42); }
+.badge-pill.brand-leetcode { border-color: rgba(255, 161, 22, 0.5); }
+.badge-pill.brand-figma { border-color: rgba(242, 78, 30, 0.46); }
+
+@media (max-width: 640px) {
+  .badge-pill {
+    padding: 0.6rem 0.95rem;
+    min-height: 50px;
+    gap: 0.6rem;
+  }
+
+  .badge-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .badge-logo svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .badge-title {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}

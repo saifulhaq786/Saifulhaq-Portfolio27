@@ -208,17 +208,51 @@
 }
 
 @media (max-width: 720px) {
+  .hero-static {
+    padding-top: calc(var(--nav-height) + 0.75rem);
+    padding-bottom: 2.2rem;
+  }
+
   .hero-figure {
     margin-bottom: -0.95rem;
   }
 
   .hero-cutout-img {
-    width: clamp(220px, 68vw, 310px);
-    max-height: 44svh;
+    width: clamp(210px, 64vw, 300px);
+    max-height: 42svh;
   }
 
   .hero-h1 {
+    font-size: clamp(1.38rem, 0.75rem + 4.4vw, 2.2rem);
     letter-spacing: 0.04em;
+  }
+
+  .hero-role {
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    padding-inline: 0.5rem;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    padding: 0.28rem 0.65rem;
   }
 }
 
