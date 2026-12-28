@@ -1,0 +1,233 @@
+/* ==========================================================================
+   STATIC DEPTH HERO — CROPPED CUTOUT ABOVE WIDE NAME FONT + TILT ON HOVER
+   No scroll suit-up, no looping/idle animations — pure layered 3D depth.
+   ========================================================================== */
+
+.hero-static {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  padding-top: calc(var(--nav-height) + 1rem);
+  padding-bottom: clamp(2.4rem, 5vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1100px;
+  --tilt-x: 0;
+  --tilt-y: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(224, 52, 46, 0.14) 0%, rgba(92, 22, 14, 0.2) 44%, rgba(26, 9, 6, 0.36) 80%, rgba(20, 7, 5, 0.52) 100%);
+}
+
+/* Soft warm golden arc glow framing the 3D helmet & shoulders */
+.hero-glow-plane {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: min(76vw, 720px);
+  height: min(76vw, 720px);
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255, 224, 130, 0.22) 0%, rgba(255, 159, 67, 0.12) 34%, rgba(224, 52, 46, 0.1) 56%, transparent 74%);
+  transform:
+    translate(-50%, -50%)
+    translate3d(calc(var(--tilt-x) * -28px), calc(var(--tilt-y) * -20px), 0);
+  will-change: transform;
+}
+
+/* Depth-tilt stage wrapping the cutout standing above the wide name */
+.hero-depth-stage {
+  position: relative;
+  z-index: 2;
+  width: min(100% - (var(--gutter) * 2), 1240px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc(var(--tilt-x) * 6deg))
+    rotateX(calc(var(--tilt-y) * -4.5deg));
+  will-change: transform;
+}
+
+/* Foreground cutout portrait standing right above the wide name */
+.hero-figure {
+  position: relative;
+  z-index: 3;
+  margin-bottom: clamp(-2.1rem, -3.2vw, -1.0rem);
+  display: flex;
+  justify-content: center;
+  transform:
+    translate3d(calc(var(--tilt-x) * 18px), calc(var(--tilt-y) * 10px), 54px);
+  will-change: transform;
+}
+
+.hero-cutout-img {
+  width: clamp(235px, 34vw, 440px);
+  max-height: clamp(290px, 50svh, 520px);
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter:
+    drop-shadow(0 28px 44px rgba(0, 0, 0, 0.82))
+    drop-shadow(0 0 28px rgba(205, 231, 238, 0.16));
+  /* Softly feathers only the bottom crop waist edge into the name plane */
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+}
+
+/* Wide Name Plate directly beneath the standing cutout (mid depth plane) */
+.hero-name-plane {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.72rem;
+  transform:
+    translate3d(calc(var(--tilt-x) * -10px), calc(var(--tilt-y) * -6px), 18px);
+  will-change: transform;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(205, 231, 238, 0.3);
+  background: rgba(10, 3, 4, 0.64);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ice-bright);
+  clip-path: var(--chamfer-sm);
+}
+
+.hero-eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ice-bright);
+  box-shadow: 0 0 8px var(--ice-bright);
+}
+
+.hero-h1 {
+  font-family: var(--font-wide);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 0.96;
+  color: var(--ink-primary);
+  text-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(209, 40, 44, 0.28);
+}
+
+.hero-h1 span {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--gold-bright) 58%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-stretch: 120%;
+  font-variation-settings: "wdth" 120;
+  font-size: clamp(0.8rem, 0.66rem + 0.55vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+
+/* Specular rim sweep tied gently to hover position */
+.hero-static::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 360px at calc(50% + var(--tilt-x) * 35%) calc(46% + var(--tilt-y) * 28%),
+    rgba(213, 191, 97, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.hero-static.is-tilting::after {
+  opacity: 1;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+  transform: translate3d(calc(var(--tilt-x) * 6px), calc(var(--tilt-y) * 4px), 28px);
+}
+
+.hero-scroll-cue {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  opacity: 0.86;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.hero-scroll-cue:hover {
+  opacity: 1;
+  transform: translateY(2px);
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, var(--gold-bright), transparent);
+  animation: cuePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes cuePulse {
+  0%, 100% { opacity: 0.35; transform: scaleY(0.8); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
+
+@media (max-width: 720px) {
+  .hero-figure {
+    margin-bottom: -0.95rem;
+  }
+
+  .hero-cutout-img {
+    width: clamp(220px, 68vw, 310px);
+    max-height: 44svh;
+  }
+
+  .hero-h1 {
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-depth-stage,
+  .hero-figure,
+  .hero-name-plane,
+  .hero-glow-plane,
+  .hero-cta-row {
+    transform: none !important;
+  }
+}

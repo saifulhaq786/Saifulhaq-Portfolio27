@@ -1,0 +1,96 @@
+/* ==========================================================================
+   MARK-S // DESIGN SYSTEM TOKENS
+   Derived directly from colour palette.jpg:
+   - Crimson Armor:    #D1282C
+   - Champagne Gold:   #D5BF61
+   - Arc Reactor Ice:  #CDE7EE
+   - Deep Maroon Base: #520606
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Brighter Warm Crimson, Molten Gold & Amber-Bronze */
+  --crimson: #E0342E;
+  --crimson-bright: #FF5942;
+  --crimson-glow: rgba(255, 89, 66, 0.45);
+  --crimson-soft: rgba(224, 52, 46, 0.18);
+
+  --gold: #EBC351;
+  --gold-bright: #FFE082;
+  --gold-glow: rgba(235, 195, 81, 0.42);
+  --gold-soft: rgba(235, 195, 81, 0.16);
+
+  --amber: #FF9F43;
+  --amber-glow: rgba(255, 159, 67, 0.38);
+
+  --ice: #D9F2F7;
+  --ice-bright: #F0FCFF;
+  --ice-glow: rgba(217, 242, 247, 0.52);
+  --ice-soft: rgba(217, 242, 247, 0.15);
+
+  --maroon: #7A1812;
+  --maroon-deep: #3D0B08;
+  --maroon-elev: #52120C;
+
+  /* Warm sunlit-bronze / espresso-crimson surfaces (brighter, never flat black) */
+  --bg-void: #140705;
+  --bg-base: #1D0906;
+  --bg-surface: #280E09;
+  --bg-panel: rgba(46, 17, 11, 0.62);
+  --bg-panel-solid: #2C100B;
+  --bg-glass: rgba(38, 14, 9, 0.54);
+
+  /* Typography inks (warm ivory with strong WCAG contrast) */
+  --ink-primary: #FFF8F0;
+  --ink-secondary: #EAD8C8;
+  --ink-muted: #C7AA97;
+  --ink-hud: #FFE082;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(235, 195, 81, 0.24);
+  --border-strong: rgba(255, 224, 130, 0.52);
+  --border-crimson: rgba(255, 89, 66, 0.52);
+  --border-ice: rgba(217, 242, 247, 0.42);
+
+  /* Semantic Status */
+  --status-ok: #7CE8C5;
+  --status-err: #FF6B6E;
+
+  /* Fonts — wide futuristic display + crisp technical body + HUD mono */
+  --font-wide: "Syncopate", "Archivo", system-ui, -apple-system, sans-serif;
+  --font-display: "Archivo", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale — balanced for full-viewport 3D Iron Man background */
+  --text-xs: clamp(0.68rem, 0.65rem + 0.16vw, 0.76rem);
+  --text-sm: clamp(0.82rem, 0.79rem + 0.18vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.16vw, 1.02rem);
+  --text-lg: clamp(1.08rem, 1.02rem + 0.34vw, 1.24rem);
+  --text-xl: clamp(1.32rem, 1.15rem + 0.75vw, 1.75rem);
+  --text-2xl: clamp(1.7rem, 1.3rem + 1.8vw, 2.75rem);
+  --text-hero: clamp(1.62rem, 0.85rem + 4.3vw, 4.9rem);
+
+  /* Layout */
+  --container-max: 1180px;
+  --gutter: clamp(1.1rem, 3vw, 2.5rem);
+  --nav-height: 66px;
+  --section-pad: clamp(3.6rem, 7vw, 6.2rem);
+
+  /* Armor Geometry (chamfered corners) */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --chamfer-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --chamfer-md: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+
+  /* Motion */
+  --ease-armor: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-hud: 20;
+  --z-header: 60;
+  --z-progress: 70;
+  --z-toast: 90;
+}

@@ -1,0 +1,369 @@
+/* ==========================================================================
+   DEDICATED CONTACT PAGE ("OPEN COMMS")
+   Modern Web Guidance:
+   - :user-invalid / :user-valid with .user-invalid-fallback via :is()
+   - Accessible hints positioned above inputs
+   - 48px minimum touch targets & max(1rem, 1em) font size (prevents iOS zoom)
+   ========================================================================== */
+
+.contact-hero {
+  padding-top: calc(var(--nav-height) + clamp(2.8rem, 6vw, 5.2rem));
+  padding-bottom: clamp(2rem, 4vw, 3.2rem);
+}
+
+.contact-h1 {
+  font-family: var(--font-wide);
+  font-size: clamp(1.9rem, 1.1rem + 3.6vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.02;
+}
+
+.contact-h1 span {
+  background: linear-gradient(90deg, var(--gold-bright), var(--ice-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: clamp(1.5rem, 3.5vw, 2.8rem);
+  align-items: start;
+  padding-bottom: var(--section-pad);
+}
+
+.contact-form-card {
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.comms-form {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  padding-block: 4px;
+}
+
+.field .req {
+  color: var(--crimson-bright);
+}
+
+.field .hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.1rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(213, 191, 97, 0.34);
+  background: rgba(10, 3, 4, 0.85);
+  color: var(--ink-primary);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.field textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(169, 149, 146, 0.55);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+  border-color: var(--ice-bright);
+  box-shadow: 0 0 0 1px var(--ice-bright), 0 0 16px rgba(205, 231, 238, 0.22);
+  outline: 2px solid var(--ice-bright);
+  outline-offset: 2px;
+}
+
+/* Radio topic pills (2-5 exclusive options per Modern Web Guidance matrix!) */
+.topic-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.topic-fieldset legend {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.2rem;
+}
+
+.topic-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topic-option {
+  position: relative;
+}
+
+.topic-option input[type="radio"] {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+}
+
+.topic-option label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: rgba(14, 4, 5, 0.76);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.topic-option input[type="radio"]:checked + label {
+  background: linear-gradient(135deg, var(--crimson) 0%, #8E161A 100%);
+  border-color: var(--gold);
+  color: #FFF8F5;
+}
+
+.topic-option input[type="radio"]:focus-visible + label {
+  outline: 2px solid var(--ice-bright);
+  outline-offset: 2px;
+}
+
+/* Validation AFTER interaction only (:user-invalid + fallback class via :is()) */
+.field :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--status-err);
+  background-color: rgba(209, 40, 44, 0.14);
+}
+
+.field .error-msg {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: #FF9A9C;
+  margin-top: 0.15rem;
+}
+
+.field :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: flex;
+}
+
+.field :is(input, textarea, select):is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(124, 232, 197, 0.58);
+}
+
+.form-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.form-status {
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--status-ok);
+  background: rgba(124, 232, 197, 0.1);
+  color: #DDFBF1;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.form-status[hidden] {
+  display: none;
+}
+
+/* Direct Channels Panel */
+.channels-stack {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.channel-card {
+  padding: 1.45rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.channel-portrait {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.channel-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 18px rgba(213, 191, 97, 0.25);
+}
+
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--status-ok);
+}
+
+.availability-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-ok);
+  box-shadow: 0 0 10px var(--status-ok);
+}
+
+.direct-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.direct-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.78rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: rgba(12, 3, 4, 0.72);
+}
+
+.direct-k {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.direct-v {
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.copy-mini-btn {
+  min-height: 34px;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border-ice);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ice-bright);
+  flex-shrink: 0;
+}
+
+.copy-mini-btn:hover {
+  background: rgba(205, 231, 238, 0.14);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: rgba(14, 4, 5, 0.75);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.social-link:hover {
+  border-color: var(--gold);
+  color: var(--ink-primary);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row-2,
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .field input,
+  .field textarea,
+  .field select {
+    min-height: 52px;
+  }
+}

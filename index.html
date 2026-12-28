@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saifulhaq S — Software Engineer | MK-S Portfolio</title>
+  <meta name="description" content="Single-page portfolio of Saifulhaq S — Computer Science & Business Systems undergraduate, Full-Stack Developer, and AWS, Salesforce, Oracle & MongoDB Certified engineer.">
+  <meta name="theme-color" content="#520606">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23520606'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23D5BF61' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23CDE7EE'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://sketchfab.com">
+  <link rel="preconnect" href="https://static.sketchfab.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body class="is-loading">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       ARC REACTOR LOADING GATE (Removes iframe cleanly once launched)
+       ===================================================================== -->
+  <div id="arc-loader" class="arc-loader" role="dialog" aria-modal="true" aria-labelledby="loader-name">
+    <div class="arc-stage">
+      <div class="arc-ring-outer" aria-hidden="true"></div>
+      <div class="arc-ring-inner" aria-hidden="true"></div>
+      <div class="arc-pulse-ring" aria-hidden="true"></div>
+      <div class="arc-viewport">
+        <iframe
+          id="arc-reactor-iframe"
+          class="arc-iframe"
+          title="Arc Reactor Assembled 3D loader"
+          allow="autoplay; fullscreen; xr-spatial-tracking"
+          allowfullscreen
+          src="https://sketchfab.com/models/d68a4e60d38f491f978f9a8ac2f05974/embed?autospin=1&amp;autostart=1&amp;preload=1&amp;transparent=1&amp;ui_infos=0&amp;ui_controls=0&amp;ui_inspector=0&amp;ui_ar=0&amp;ui_help=0&amp;ui_settings=0&amp;ui_vr=0&amp;ui_annotations=0&amp;ui_hint=0&amp;ui_watermark=0&amp;ui_watermark_link=0&amp;dnt=1"
+        ></iframe>
+      </div>
+      <button
+        id="arc-reactor-trigger"
+        type="button"
+        class="arc-trigger"
+        disabled
+        aria-label="Click Arc Reactor to play sound and enter portfolio"
+      ></button>
+    </div>
+
+    <div class="loader-brand">
+      <div id="loader-name" class="loader-name" tabindex="0">SAIFULHAQ</div>
+      <span class="loader-sub">Mark-S // Armor Systems</span>
+    </div>
+
+    <div class="loader-status-wrap">
+      <div id="loader-progress-track" class="loader-progress-track" aria-hidden="true">
+        <div id="loader-progress-bar" class="loader-progress-bar"></div>
+      </div>
+      <p id="loader-prompt" class="loader-loader-prompt" aria-live="polite">
+        Initializing Mark-S 3D armor…
+      </p>
+      <button id="loader-mute-enter" type="button" class="loader-mute-btn">
+        Enter without sound
+      </button>
+    </div>
+  </div>
+
+  <!-- Fixed Full-Viewport 3D Iron Man Background (Scroll-Choreographed Camera) -->
+  <div class="ironman-bg-layer" aria-hidden="true">
+    <div class="ironman-warm-aura"></div>
+    <div class="ironman-halo-ring"></div>
+    <iframe
+      id="saifulhaq-ironman-bg"
+      class="ironman-bg-frame"
+      title="Interactive 3D Iron Man background model"
+      allow="autoplay; fullscreen; xr-spatial-tracking"
+      allowfullscreen
+      data-fallback-src="https://sketchfab.com/models/69dde1ad49e94852984e3d83928efd65/embed?autostart=1&amp;autospin=0&amp;animation_autoplay=0&amp;preload=1&amp;transparent=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_controls=0&amp;ui_inspector=0&amp;ui_ar=0&amp;ui_help=0&amp;ui_settings=0&amp;ui_vr=0&amp;ui_annotations=0&amp;ui_hint=0&amp;dnt=1"
+    ></iframe>
+    <div class="ironman-bg-scrim"></div>
+  </div>
+
+  <!-- Subtle Scroll Stage Telemetry Pill -->
+  <div class="hud-stage-pill" aria-hidden="true">
+    <span class="hud-stage-dot"></span>
+    <span id="hud-stage-label">MK-S // 3D ARMOR VIEW</span>
+  </div>
+
+  <!-- Background music (unlocked cleanly when user clicks the Arc Reactor) -->
+  <audio id="suitup-audio" loop preload="auto" src="assets/media/mark-iii-audio.m4a"></audio>
+
+  <!-- =====================================================================
+       STICKY HEADER
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="Saifulhaq S home">
+        <span class="brand-core" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">SAIFULHAQ S</span>
+          <span class="brand-sub">SYS // MK-S</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="hud-orbit-toggle" type="button" class="hud-orbit-btn" aria-pressed="false" aria-label="Toggle interactive 3D orbit mode">
+          <span class="orbit-dot" aria-hidden="true"></span>
+          <span class="orbit-label">ORBIT 3D</span>
+        </button>
+
+        <button id="hud-audio-toggle" type="button" class="hud-audio-btn" aria-pressed="false" aria-label="Play background music">
+          <span class="audio-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="audio-label">BGM OFF</span>
+        </button>
+
+        <a href="assets/Saifulhaq-S-Resume.pdf" class="btn btn-secondary btn-sm header-resume-btn" target="_blank" rel="noopener noreferrer">
+          Resume PDF
+        </a>
+
+        <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-nav-dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+    <div class="mobile-nav-top">
+      <span id="mobile-nav-title" class="font-wide" style="font-size:0.86rem;color:var(--gold-bright);">Navigation</span>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close navigation menu">✕</button>
+      </form>
+    </div>
+    <nav aria-label="Mobile">
+      <ul class="mobile-nav-list">
+        <li><a href="#top">Home <span>00</span></a></li>
+        <li><a href="#about">About <span>01</span></a></li>
+        <li><a href="#experience">Experience <span>02</span></a></li>
+        <li><a href="#projects">Projects <span>03</span></a></li>
+        <li><a href="#skills">Skills <span>04</span></a></li>
+        <li><a href="#credentials">Credentials <span>05</span></a></li>
+        <li><a href="#contact">Contact <span>06</span></a></li>
+      </ul>
+    </nav>
+    <a href="assets/Saifulhaq-S-Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="margin-top:auto;">
+      Download Resume PDF
+    </a>
+  </dialog>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         STATIC DEPTH HERO — Iron Man Portrait Cutout Above Wide Name Font
+         =================================================================== -->
+    <section id="top" class="hero-static" aria-label="Introduction">
+      <div class="hero-glow-plane" aria-hidden="true"></div>
+
+      <div class="hero-depth-stage">
+        <div class="hero-figure">
+          <img
+            src="assets/images/hero-saifulhaq-cutout.png"
+            alt="Saifulhaq S wearing crimson and gold Mark-S armor with glowing chest arc reactor"
+            class="hero-cutout-img"
+            width="1130"
+            height="1057"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </div>
+
+        <div class="hero-name-plane">
+          <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> Coimbatore, India · B.Tech CSBS ’28</span>
+          <h1 class="hero-h1">SAIFULHAQ <span>S</span></h1>
+          <p class="hero-role">Software Engineer · Full-Stack Builder · Cloud &amp; AI Architect</p>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-ice">Contact Me</a>
+        </div>
+
+        <a href="#about" class="hero-scroll-cue" aria-label="Scroll to explore">
+          <span>Scroll to inspect suit</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 01: ABOUT
+         =================================================================== -->
+    <section id="about" class="section section-band">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">01 // Profile</span>
+          <h2 class="section-title">About <span class="gold">Me</span></h2>
+          <p class="section-lead">
+            Engineering high-impact software with clean systems thinking, cloud certifications, and a relentless builder mindset.
+          </p>
+        </header>
+
+        <div class="pilot-grid">
+          <div class="armor-card pilot-media-card">
+            <div class="pilot-frame">
+              <img src="assets/images/saifulhaq-portrait.jpg" data-pilot-img="portrait" class="is-active" alt="Saifulhaq S seated in a warmly lit lounge wearing a grey button-down shirt">
+              <img src="assets/images/saifulhaq-mirror.jpg" data-pilot-img="mirror" alt="Saifulhaq S front-facing portrait wearing a blue plaid shirt inside a sunlit glass lobby">
+              <span id="pilot-frame-badge" class="pilot-frame-badge">PILOT // 01</span>
+              <div class="pilot-frame-footer">
+                <span id="pilot-frame-caption">IMG_2062 · Coimbatore</span>
+                <span>KPRIET ’28</span>
+              </div>
+            </div>
+            <div class="pilot-switcher" style="grid-template-columns:repeat(2,1fr);" role="group" aria-label="Switch portrait view">
+              <button type="button" class="pilot-switch-btn" data-pilot-view="portrait" aria-pressed="true">Portrait</button>
+              <button type="button" class="pilot-switch-btn" data-pilot-view="mirror" aria-pressed="false">Daylight</button>
+            </div>
+          </div>
+
+          <div class="pilot-body">
+            <p class="pilot-summary">
+              I’m <strong>Saifulhaq S</strong>, a Computer Science and Business Systems undergraduate with core strengths in <strong>Java, C++, and Python</strong>. I build full-stack web and mobile products designed to eliminate manual friction and scale cleanly under real-world demand.
+            </p>
+            <p class="pilot-subtext">
+              Through two hands-on engineering internships and flagship projects—including a distributed AI pre-ordering platform engineered for 100K requests/second and a gym management system that cut manual record handling by 80%—I pair strong Object-Oriented Design, Data Structures, and Algorithms with modern cloud-native execution across AWS, Salesforce, Oracle Cloud, and MongoDB.
+            </p>
+
+            <div class="telemetry-stats">
+              <div class="armor-card stat-tile">
+                <span class="stat-num">8.7</span>
+                <span class="stat-label">B.Tech CGPA</span>
+              </div>
+              <div class="armor-card stat-tile">
+                <span class="stat-num ice">6</span>
+                <span class="stat-label">Certifications</span>
+              </div>
+              <div class="armor-card stat-tile">
+                <span class="stat-num">100K</span>
+                <span class="stat-label">RPS Designed</span>
+              </div>
+              <div class="armor-card stat-tile">
+                <span class="stat-num ice">80%</span>
+                <span class="stat-label">Manual Work Cut</span>
+              </div>
+            </div>
+
+            <div class="pilot-meta-strip">
+              <div class="armor-card meta-tile">
+                <span class="meta-tile-k">Base of Operations</span>
+                <span class="meta-tile-v">Coimbatore, India</span>
+                <span class="meta-tile-s">Open to remote &amp; hybrid engineering roles</span>
+              </div>
+              <div class="armor-card meta-tile">
+                <span class="meta-tile-k">Academic Focus</span>
+                <span class="meta-tile-v">B.Tech CSBS · Honours in Cloud</span>
+                <span class="meta-tile-s">KPR Institute of Engineering &amp; Technology (2024–2028)</span>
+              </div>
+            </div>
+
+            <div class="pilot-cta-row">
+              <a href="assets/Saifulhaq-S-Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download Full Resume</a>
+              <a href="https://github.com/saifulhaq786" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/saifulhaq-s" class="btn btn-ice" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02: WORK EXPERIENCE
+         =================================================================== -->
+    <section id="experience" class="section section-band">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">02 // Experience</span>
+          <h2 class="section-title">Work <span class="accent">Experience</span></h2>
+          <p class="section-lead">
+            Production full-stack internships and intensive app development mentorship building responsive interfaces, REST APIs, and database workflows.
+          </p>
+        </header>
+
+        <ol class="timeline">
+          <li class="armor-card timeline-item">
+            <div class="timeline-top">
+              <div>
+                <h3 class="timeline-role">Full Stack Web Developer</h3>
+                <p class="timeline-org">Reccsar Private Limited</p>
+              </div>
+              <span class="timeline-badge">2025 · Remote · Coimbatore</span>
+            </div>
+            <ul class="timeline-points">
+              <li>Developed responsive web applications using HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MongoDB as a Full Stack Development Intern.</li>
+              <li>Gained practical experience in frontend/backend development, API integration, database management, and debugging during a 1-month internship.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip gold">React</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Express</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">SQL / MySQL</span>
+              <span class="chip">React Native</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">HTML</span>
+            </div>
+          </li>
+
+          <li class="armor-card timeline-item">
+            <div class="timeline-top">
+              <div>
+                <h3 class="timeline-role">Full Stack Web Developer</h3>
+                <p class="timeline-org">LaunchED (Launched Global)</p>
+              </div>
+              <span class="timeline-badge">2024 · Remote · Coimbatore</span>
+            </div>
+            <ul class="timeline-points">
+              <li>Completed a 3-month App Development Mentorship Program at Launched Global, gaining hands-on experience in application development, UI/UX design, testing, and debugging.</li>
+              <li>Earned a verified certificate of completion, strengthening technical and problem-solving skills.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip gold">React</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Express</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip ice">Flutter</span>
+              <span class="chip ice">Swift</span>
+              <span class="chip">React Native</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03: PROJECTS
+         =================================================================== -->
+    <section id="projects" class="section section-band">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">03 // Projects</span>
+          <h2 class="section-title">Featured <span class="gold">Builds</span></h2>
+          <p class="section-lead">
+            End-to-end systems built from scratch—complete with live deployments, open GitHub repositories, and full technical dossiers.
+          </p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Systems (3)</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Forecasting</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack</button>
+          <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile / Native</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="armor-card project-card" data-categories="ai fullstack">
+            <div class="project-card-head">
+              <span class="project-code">MK-01 // Campus Innovation</span>
+              <span class="project-date">Jul – Aug 2026</span>
+            </div>
+            <h3 class="project-title">Elite-X — AI Powered Pre Ordering App</h3>
+            <div class="project-metric">
+              <strong>100K RPS</strong>
+              <span>peak capacity · 80% wait-time reduction</span>
+            </div>
+            <p class="project-desc">
+              Distributed microservices backend with AI demand forecasting, automated queue tokens, in-app digital wallet, NFC smart-card authentication, and 3 role-based React dashboards.
+            </p>
+            <div class="chip-row">
+              <span class="chip ice">Next.js</span>
+              <span class="chip">React / Vite</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip gold">ML &amp; AI</span>
+              <span class="chip">Docker &amp; K8s</span>
+              <span class="chip">NFC</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-project-open="elite-x">Inspect Dossier</button>
+              <a href="https://elite-x-ai-food-preordering-app.vercel.app/" class="btn btn-ice btn-sm" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a href="https://github.com/saifulhaq786/Elite-X-AI-food-preordering-app.git" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+          </article>
+
+          <article class="armor-card project-card" data-categories="fullstack mobile ai">
+            <div class="project-card-head">
+              <span class="project-code">MK-02 // Fitness Platform</span>
+              <span class="project-date">May – Jun 2026</span>
+            </div>
+            <h3 class="project-title">Gymzy — Gym Management App</h3>
+            <div class="project-metric">
+              <strong>500+</strong>
+              <span>members managed · 80% manual work cut</span>
+            </div>
+            <p class="project-desc">
+              Membership, attendance, workout, and trainer platform featuring pay-per-use gym access, secure MongoDB authentication, React Native reach, and concurrent Express.js execution on Linux.
+            </p>
+            <div class="chip-row">
+              <span class="chip ice">React Native</span>
+              <span class="chip">React</span>
+              <span class="chip">Express</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip gold">Concurrency</span>
+              <span class="chip">Tailwind CSS</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-project-open="gymzy">Inspect Dossier</button>
+              <a href="https://gymzyfit.vercel.app/" class="btn btn-ice btn-sm" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a href="https://github.com/saifulhaq786/gymzy-aggregator.git" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+          </article>
+
+          <article class="armor-card project-card" data-categories="fullstack">
+            <div class="project-card-head">
+              <span class="project-code">MK-03 // Healthcare Ops</span>
+              <span class="project-date">Mar – Apr 2026</span>
+            </div>
+            <h3 class="project-title">Clinic Management System</h3>
+            <div class="project-metric">
+              <strong>100+</strong>
+              <span>patient records · 80% less data entry</span>
+            </div>
+            <p class="project-desc">
+              End-to-end clinical system coordinating patient records, appointments, and doctor schedules using MySQL CRUD, OOP principles, role-based access control, and video data visualization.
+            </p>
+            <div class="chip-row">
+              <span class="chip">React</span>
+              <span class="chip">Express</span>
+              <span class="chip ice">MySQL</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip gold">RBAC</span>
+              <span class="chip">Tailwind CSS</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-project-open="clinic-ms">Inspect Dossier</button>
+              <a href="https://elite-clinic-management.vercel.app/" class="btn btn-ice btn-sm" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a href="https://github.com/saifulhaq786/clinic-management-system" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 04: SKILLS
+         =================================================================== -->
+    <section id="skills" class="section section-band">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">04 // Skills</span>
+          <h2 class="section-title">Technical <span class="ice">Arsenal</span></h2>
+          <p class="section-lead">
+            Full-spectrum stack spanning core systems languages, modern web frameworks, container orchestration, databases, and certified cloud platforms.
+          </p>
+        </header>
+
+        <div class="skills-grid">
+          <div class="armor-card skill-group">
+            <div class="skill-group-head">
+              <h3 class="skill-group-title">Languages</h3>
+              <span class="skill-group-count">07</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip gold">Java</span>
+              <span class="chip gold">Python</span>
+              <span class="chip gold">C++</span>
+              <span class="chip">C</span>
+              <span class="chip ice">TypeScript</span>
+              <span class="chip">SQL</span>
+              <span class="chip">Kotlin</span>
+            </div>
+          </div>
+
+          <div class="armor-card skill-group">
+            <div class="skill-group-head">
+              <h3 class="skill-group-title">Frameworks &amp; UI</h3>
+              <span class="skill-group-count">06</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip ice">React</span>
+              <span class="chip ice">Next.js</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Express</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip gold">Spring Boot</span>
+            </div>
+          </div>
+
+          <div class="armor-card skill-group">
+            <div class="skill-group-head">
+              <h3 class="skill-group-title">Tools &amp; Platforms</h3>
+              <span class="skill-group-count">05</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Postman</span>
+              <span class="chip ice">Docker</span>
+              <span class="chip gold">Kubernetes</span>
+            </div>
+          </div>
+
+          <div class="armor-card skill-group">
+            <div class="skill-group-head">
+              <h3 class="skill-group-title">Databases</h3>
+              <span class="skill-group-count">03</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip gold">MongoDB</span>
+              <span class="chip ice">Firebase</span>
+              <span class="chip">MySQL</span>
+            </div>
+          </div>
+
+          <div class="armor-card skill-group">
+            <div class="skill-group-head">
+              <h3 class="skill-group-title">Cloud &amp; DevOps</h3>
+              <span class="skill-group-count">03</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip gold">AWS</span>
+              <span class="chip ice">Oracle Cloud</span>
+              <span class="chip">Salesforce</span>
+            </div>
+          </div>
+
+          <div class="armor-card skill-group">
+            <div class="skill-group-head">
+              <h3 class="skill-group-title">Soft Skills</h3>
+              <span class="skill-group-count">06</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Communication</span>
+              <span class="chip gold">Leadership</span>
+              <span class="chip ice">Problem Solving</span>
+              <span class="chip">Critical Thinking</span>
+              <span class="chip">Time Management</span>
+              <span class="chip">Decision Making</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 05: EDUCATION & CERTIFICATIONS
+         =================================================================== -->
+    <section id="credentials" class="section section-band">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">05 // Credentials</span>
+          <h2 class="section-title">Education &amp; <span class="gold">Certifications</span></h2>
+        </header>
+
+        <div class="credentials-grid">
+          <div class="armor-card edu-card">
+            <div>
+              <span class="project-code">Academic Unit · 2024 – 2028</span>
+              <h3 class="edu-degree" style="margin-top:0.5rem;">
+                Bachelor’s of Technology (B.Tech) in Computer Science &amp; Business Systems
+              </h3>
+              <p class="edu-school" style="margin-top:0.45rem;">KPR Institute of Engineering and Technology · Coimbatore</p>
+            </div>
+
+            <div class="edu-stats">
+              <span class="chip gold">Honours in Cloud Computing</span>
+              <span class="chip ice">CGPA: 8.7</span>
+            </div>
+
+            <div class="leadership-box">
+              <h4 class="leadership-title">Joint Secretary — CSBS Department (Vyabha Tech)</h4>
+              <ul class="timeline-points">
+                <li>Organized departmental technical and cultural events.</li>
+                <li>Coordinated with faculty and student teams to ensure successful event execution.</li>
+                <li>Managed event planning, communication, and volunteer coordination.</li>
+                <li>Enhanced leadership, teamwork, and problem-solving skills.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="certs-grid">
+            <div class="armor-card cert-card">
+              <span class="cert-crest" aria-hidden="true">AWS</span>
+              <div>
+                <h3 class="cert-name">AWS Certified AI Practitioner</h3>
+                <p class="cert-issuer">Amazon Web Services</p>
+              </div>
+            </div>
+            <div class="armor-card cert-card">
+              <span class="cert-crest" aria-hidden="true">AWS</span>
+              <div>
+                <h3 class="cert-name">AWS Certified Cloud Practitioner</h3>
+                <p class="cert-issuer">Amazon Web Services</p>
+              </div>
+            </div>
+            <div class="armor-card cert-card">
+              <span class="cert-crest" aria-hidden="true">SF</span>
+              <div>
+                <h3 class="cert-name">Salesforce Platform Developer 1</h3>
+                <p class="cert-issuer">Salesforce Trailhead</p>
+              </div>
+            </div>
+            <div class="armor-card cert-card">
+              <span class="cert-crest" aria-hidden="true">OCI</span>
+              <div>
+                <h3 class="cert-name">Oracle Cloud Infrastructure Foundations</h3>
+                <p class="cert-issuer">Oracle Cloud</p>
+              </div>
+            </div>
+            <div class="armor-card cert-card">
+              <span class="cert-crest" aria-hidden="true">MDB</span>
+              <div>
+                <h3 class="cert-name">MongoDB Associate Developer</h3>
+                <p class="cert-issuer">MongoDB University</p>
+              </div>
+            </div>
+            <div class="armor-card cert-card">
+              <span class="cert-crest" aria-hidden="true">GH</span>
+              <div>
+                <h3 class="cert-name">GitHub Foundations</h3>
+                <p class="cert-issuer">GitHub Certifications</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 06: CONTACT (Single-page inline — no separate contact page)
+         =================================================================== -->
+    <section id="contact" class="section section-band">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">06 // Contact</span>
+          <h2 class="section-title">Open <span class="ice">Comms</span></h2>
+          <p class="section-lead">
+            Hiring for a software engineering internship, launching a full-stack product, or looking to collaborate on AI &amp; cloud systems? Send a message or reach out directly.
+          </p>
+        </header>
+
+        <div class="contact-grid" style="padding-bottom:0;">
+          <div class="armor-card contact-form-card">
+            <form id="comms-form" class="comms-form" method="post" aria-labelledby="comms-form-heading" novalidate>
+              <h3 id="comms-form-heading" class="skill-group-title" style="font-size:1rem;">Send A Message</h3>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="full-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="full-name"
+                    name="full_name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    placeholder="Jane Doe"
+                    data-error="name-error"
+                  >
+                  <div id="name-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Enter your full name (at least 2 characters).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+                  <span id="email-hint" class="hint">Format: you@example.com</span>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="you@example.com"
+                    aria-describedby="email-hint"
+                    data-error="email-error"
+                  >
+                  <div id="email-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Enter an email address in the format you@example.com.
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="organization">Company / College (optional)</label>
+                <input
+                  type="text"
+                  id="organization"
+                  name="organization"
+                  maxlength="120"
+                  autocomplete="organization"
+                  enterkeyhint="next"
+                  placeholder="Acme Engineering / KPRIET"
+                >
+              </div>
+
+              <fieldset class="topic-fieldset">
+                <legend>Topic</legend>
+                <div class="topic-options">
+                  <div class="topic-option">
+                    <input type="radio" id="topic-intern" name="topic" value="Internship / Role" checked>
+                    <label for="topic-intern">Internship / Role</label>
+                  </div>
+                  <div class="topic-option">
+                    <input type="radio" id="topic-project" name="topic" value="Freelance Project">
+                    <label for="topic-project">Project Build</label>
+                  </div>
+                  <div class="topic-option">
+                    <input type="radio" id="topic-collab" name="topic" value="Collaboration">
+                    <label for="topic-collab">Collaboration</label>
+                  </div>
+                  <div class="topic-option">
+                    <input type="radio" id="topic-other" name="topic" value="General Hello">
+                    <label for="topic-other">Say Hello</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                <span id="message-hint" class="hint">Share scope, timeline, or role details (at least 10 characters).</span>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  minlength="10"
+                  maxlength="2000"
+                  enterkeyhint="done"
+                  placeholder="Hi Saifulhaq, we'd love to discuss..."
+                  aria-describedby="message-hint"
+                  data-error="message-error"
+                ></textarea>
+                <div id="message-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Write a short message of at least 10 characters.
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button id="comms-submit" type="submit" class="btn btn-primary">Prepare Message</button>
+                <button type="reset" class="btn btn-secondary">Clear Fields</button>
+              </div>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden>
+                <p id="form-status-text"></p>
+                <div style="margin-top:0.85rem;display:flex;flex-wrap:wrap;gap:0.65rem;">
+                  <a id="form-mailto-link" class="btn btn-ice btn-sm" href="mailto:itsaifulhaq@gmail.com">Open Email Client ↗</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy="itsaifulhaq@gmail.com">Copy Email</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="channels-stack" aria-label="Direct contact channels">
+            <div class="armor-card channel-card">
+              <div class="channel-portrait">
+                <img src="assets/images/saifulhaq-portrait.jpg" alt="Saifulhaq S profile photo" class="channel-avatar">
+                <div>
+                  <h3 class="font-wide" style="font-size:0.95rem;">Saifulhaq S</h3>
+                  <p style="font-size:0.85rem;color:var(--ink-secondary);">CSBS Undergraduate · Coimbatore</p>
+                  <span class="availability-pill" style="margin-top:0.35rem;">Open to opportunities</span>
+                </div>
+              </div>
+
+              <div class="direct-list">
+                <div class="direct-item">
+                  <div>
+                    <div class="direct-k">Email</div>
+                    <a class="direct-v" href="mailto:itsaifulhaq@gmail.com">itsaifulhaq@gmail.com</a>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy="itsaifulhaq@gmail.com">Copy</button>
+                </div>
+
+                <div class="direct-item">
+                  <div>
+                    <div class="direct-k">Phone</div>
+                    <a class="direct-v" href="tel:+918072164214">+91 8072164214</a>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy="8072164214">Copy</button>
+                </div>
+
+                <div class="direct-item">
+                  <div>
+                    <div class="direct-k">Location</div>
+                    <div class="direct-v">Coimbatore, Tamil Nadu, India</div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="assets/Saifulhaq-S-Resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                Download Resume (PDF)
+              </a>
+            </div>
+
+            <div class="armor-card channel-card">
+              <h3 class="skill-group-title">Profiles</h3>
+              <div class="social-grid">
+                <a href="https://www.linkedin.com/in/saifulhaq-s" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+                <a href="https://github.com/saifulhaq786" class="social-link" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+                <a href="https://leetcode.com/u/saifulhaq786/" class="social-link" target="_blank" rel="noopener noreferrer">LeetCode <span>↗</span></a>
+                <a href="https://tinyurl.com/saifulhaq-s-figma" class="social-link" target="_blank" rel="noopener noreferrer">Figma <span>↗</span></a>
+              </div>
+              <a href="https://saifulhaq-portfolio.vercel.app/" class="social-link" target="_blank" rel="noopener noreferrer">
+                Live Portfolio (Vercel) <span>↗</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-mark">
+            <span class="brand-core" aria-hidden="true"></span>
+            <span class="brand-text">
+              <span class="brand-name">SAIFULHAQ S</span>
+              <span class="brand-sub">COIMBATORE, INDIA</span>
+            </span>
+          </a>
+          <p class="section-lead" style="margin-top:0.9rem;font-size:0.9rem;">
+            B.Tech CSBS Undergraduate · Full-Stack &amp; Cloud Engineer · Building resilient systems with speed and clarity.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:itsaifulhaq@gmail.com">itsaifulhaq@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/saifulhaq-s" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/saifulhaq786" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://leetcode.com/u/saifulhaq786/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a></li>
+            <li><a href="https://tinyurl.com/saifulhaq-s-figma" target="_blank" rel="noopener noreferrer">Figma ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026–2027 Saifulhaq S · MK-S Portfolio</span>
+        <a href="#top" style="color:var(--gold-bright);">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Dossier Modal -->
+  <dialog id="project-dialog" class="armor-dialog" closedby="any" aria-labelledby="dossier-title">
+    <div class="dialog-head">
+      <div>
+        <span id="dossier-code" class="project-code">MK-01</span>
+        <h1 id="dossier-title">Project Dossier</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close project dossier">✕</button>
+      </form>
+    </div>
+    <div id="dossier-body" class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>
