@@ -103,6 +103,122 @@ body {
   /* Locked strictly inside viewport — NO off-screen slide, NO scale(), NO filter() */
 }
 
+/* Custom Mark-S HUD 3D Model Loading Overlay (matches site palette & vanishes on viewerready) */
+.model-loader-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 48%, rgba(255, 159, 67, 0.22) 0%, rgba(122, 24, 18, 0.42) 42%, rgba(20, 7, 5, 0.72) 100%);
+  transition: opacity 560ms ease, visibility 560ms ease;
+}
+
+.model-loader-hud.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mks-rig {
+  position: relative;
+  width: clamp(138px, 20vw, 196px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.mks-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  will-change: transform;
+}
+
+.mks-ring-1 {
+  inset: 0;
+  border-top-color: #FFE082;
+  border-right-color: #FF5942;
+  border-bottom-color: rgba(255, 224, 130, 0.28);
+  animation: mksSpinCW 2.8s linear infinite;
+}
+
+.mks-ring-2 {
+  inset: 14%;
+  border-left-color: #F0FCFF;
+  border-top-color: #FF9F43;
+  border-bottom-color: rgba(217, 242, 247, 0.25);
+  animation: mksSpinCCW 1.9s linear infinite;
+}
+
+.mks-ring-3 {
+  inset: 28%;
+  border: 1.5px dashed rgba(255, 224, 130, 0.65);
+  animation: mksSpinCW 6s linear infinite;
+}
+
+.mks-core {
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #F0FCFF 42%, #FFE082 78%, transparent 100%);
+  box-shadow: 0 0 28px rgba(240, 252, 255, 0.78), 0 0 54px rgba(255, 159, 67, 0.45);
+  animation: mksCoreBeat 1.4s ease-in-out infinite;
+}
+
+.mks-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #FFE082, #F0FCFF, #FFE082, transparent);
+  animation: mksScan 1.8s ease-in-out infinite;
+}
+
+.mks-hud-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.66rem, 0.6rem + 0.25vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FFE082;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes mksSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mksSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes mksCoreBeat {
+  0%, 100% { transform: scale(0.88); opacity: 0.8; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+
+@keyframes mksScan {
+  0%, 100% { transform: translateY(-60px); opacity: 0.2; }
+  50% { transform: translateY(60px); opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mks-ring,
+  .mks-core,
+  .mks-scanline {
+    animation: none;
+  }
+}
+
 .ironman-bg-scrim {
   position: absolute;
   inset: 0;

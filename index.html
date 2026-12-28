@@ -45,6 +45,8 @@
         id="mjolnir-trigger"
         type="button"
         class="mjolnir-btn"
+        disabled
+        aria-disabled="true"
         aria-label="Click Thor's hammer Mjolnir to continue with sound"
       >
         <svg class="mjolnir-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -83,14 +85,19 @@
       <p class="mjolnir-prompt">Click Mjölnir to continue with sound</p>
     </div>
 
+    <div id="loader-suit-status" class="loader-suit-status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="loader-suit-text">3D SUIT: ASSEMBLING…</span>
+    </div>
+
     <div class="loader-countdown-wrap">
       <div class="loader-progress-track" aria-hidden="true">
         <div id="loader-progress-bar" class="loader-progress-bar"></div>
       </div>
       <p id="loader-prompt" class="loader-countdown-text" aria-live="polite">
-        Auto-entering silently in 6s…
+        Waiting for 3D armor to load…
       </p>
-      <button id="loader-mute-enter" type="button" class="loader-mute-btn">
+      <button id="loader-mute-enter" type="button" class="loader-mute-btn" disabled aria-disabled="true">
         Skip silently
       </button>
     </div>
@@ -108,6 +115,19 @@
       allowfullscreen
       data-fallback-src="https://sketchfab.com/models/69dde1ad49e94852984e3d83928efd65/embed?autostart=1&amp;autospin=0&amp;animation_autoplay=0&amp;preload=1&amp;transparent=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_controls=0&amp;ui_inspector=0&amp;ui_ar=0&amp;ui_help=0&amp;ui_settings=0&amp;ui_vr=0&amp;ui_annotations=0&amp;ui_hint=0&amp;dnt=1"
     ></iframe>
+
+    <!-- Custom Mark-S HUD 3D Model Loading Animation (fades out cleanly once ready) -->
+    <div id="model-loader-hud" class="model-loader-hud">
+      <div class="mks-rig">
+        <span class="mks-ring mks-ring-1"></span>
+        <span class="mks-ring mks-ring-2"></span>
+        <span class="mks-ring mks-ring-3"></span>
+        <span class="mks-core"></span>
+        <span class="mks-scanline"></span>
+      </div>
+      <span class="mks-hud-label">Assembling MK-S 3D Armor…</span>
+    </div>
+
     <div class="ironman-bg-scrim"></div>
   </div>
 

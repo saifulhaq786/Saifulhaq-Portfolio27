@@ -125,7 +125,8 @@ function initCaveLoader({ audioCtrl, ironManBg, embers }) {
   const hammer = document.getElementById("mjolnir-trigger");
   const muteBtn = document.getElementById("loader-mute-enter");
   const prompt = document.getElementById("loader-prompt");
-  const bar = document.getElementById("loader-progress-bar");
+  const suitStatus = document.getElementById("loader-suit-status");
+  const suitText = document.getElementById("loader-suit-text");
 
   if (!loader) {
     document.body.classList.remove("is-loading");
@@ -133,35 +134,66 @@ function initCaveLoader({ audioCtrl, ironManBg, embers }) {
     return { markReady: () => {} };
   }
 
-  const AUTO_ENTER_MS = 6000;
-  const startTime = performance.now();
+  const AUTO_ENTER_MS = 10000;
+  let modelReady = false;
   let launched = false;
+  let lastShownSec = 10;
+  let labelTimer = 0;
+  let autoLaunchTimer = 0;
 
-  const tickId = setInterval(() => {
-    if (launched) {
-      clearInterval(tickId);
-      return;
-    }
-    const elapsed = performance.now() - startTime;
-    const remain = Math.max(0, AUTO_ENTER_MS - elapsed);
-    const ratio = remain / AUTO_ENTER_MS;
-
-    if (bar) bar.style.transform = `scaleX(${ratio.toFixed(3)})`;
+  function startCountdown() {
+    if (labelTimer || launched) return;
+    const startTime = performance.now();
     if (prompt) {
-      const secs = Math.ceil(remain / 1000);
-      prompt.textContent = secs > 0 ? `Auto-entering silently in ${secs}s…` : "Launching…";
+      prompt.textContent = "Auto-entering silently in 10s…";
     }
 
-    if (remain <= 0) {
-      clearInterval(tickId);
-      launch(false);
+    // Bar drains purely on GPU via CSS @keyframes countdownDrain 10s linear forwards;
+    // JS only swaps integer label text once per second for rock-solid smoothness.
+    labelTimer = setInterval(() => {
+      if (launched) {
+        clearInterval(labelTimer);
+        return;
+      }
+      const remain = Math.max(0, AUTO_ENTER_MS - (performance.now() - startTime));
+      const secs = Math.ceil(remain / 1000);
+      if (secs !== lastShownSec) {
+        lastShownSec = secs;
+        if (prompt) {
+          prompt.textContent = secs > 0 ? `Auto-entering silently in ${secs}s…` : "Launching…";
+        }
+      }
+    }, 200);
+
+    autoLaunchTimer = setTimeout(() => launch(false), AUTO_ENTER_MS);
+  }
+
+  function markReady(ok = true) {
+    if (modelReady || launched) return;
+    modelReady = true;
+    loader.classList.add("is-model-ready");
+
+    if (hammer) {
+      hammer.disabled = false;
+      hammer.removeAttribute("aria-disabled");
     }
-  }, 120);
+    if (muteBtn) {
+      muteBtn.disabled = false;
+      muteBtn.removeAttribute("aria-disabled");
+    }
+    if (suitStatus) suitStatus.classList.add("is-online");
+    if (suitText) {
+      suitText.textContent = ok ? "3D SUIT: ONLINE ✓" : "3D SUIT: STANDBY READY";
+    }
+
+    startCountdown();
+  }
 
   function launch(withSound) {
-    if (launched) return;
+    if (!modelReady || launched) return;
     launched = true;
-    clearInterval(tickId);
+    clearInterval(labelTimer);
+    clearTimeout(autoLaunchTimer);
 
     if (withSound) {
       loader.classList.add("is-flash");
@@ -175,13 +207,13 @@ function initCaveLoader({ audioCtrl, ironManBg, embers }) {
 
     setTimeout(() => {
       loader.remove();
-    }, 540);
+    }, 640);
   }
 
   if (hammer) hammer.addEventListener("click", () => launch(true));
   if (muteBtn) muteBtn.addEventListener("click", () => launch(false));
 
-  return { markReady: () => {} };
+  return { markReady };
 }
 
 function initPilotSwitcher() {

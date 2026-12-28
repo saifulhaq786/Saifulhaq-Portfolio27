@@ -56,6 +56,7 @@ export function initIronManScrollBg({ onReady, onAuraChange } = {}) {
 
   const stageLabel = document.getElementById("hud-stage-label");
   const warmAuraEl = document.querySelector(".ironman-warm-aura");
+  const modelLoaderHud = document.getElementById("model-loader-hud");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   let api = null;
@@ -84,13 +85,18 @@ export function initIronManScrollBg({ onReady, onAuraChange } = {}) {
     if (readyFired) return;
     readyFired = true;
     clearTimeout(fallbackTimer);
+    if (modelLoaderHud) {
+      modelLoaderHud.classList.add("is-hidden");
+    }
     if (onReady) onReady(ok);
   }
 
   function applyFallback(reason) {
     console.warn("[MK-S 3D] Falling back to direct Sketchfab embed:", reason);
     if (!iframe.getAttribute("src") || iframe.getAttribute("src") === "about:blank") {
+      iframe.addEventListener("load", () => fireReady(false), { once: true });
       iframe.src = fallbackSrc;
+      return;
     }
     fireReady(false);
   }
@@ -217,8 +223,13 @@ export function initIronManScrollBg({ onReady, onAuraChange } = {}) {
     if (ready && !orbiting) onScroll();
   }, { passive: true });
 
+  // Only fall back if the iframe never even receives a src from the Sketchfab API.
+  // Never cut off an in-progress Sketchfab load before viewerready fires.
   fallbackTimer = setTimeout(() => {
-    if (!ready) applyFallback("viewerready timeout");
+    const currentSrc = iframe.getAttribute("src");
+    if (!ready && (!currentSrc || currentSrc === "about:blank")) {
+      applyFallback("Sketchfab API did not start iframe");
+    }
   }, 7000);
 
   loadSketchfabScript(5000).then((loaded) => {
