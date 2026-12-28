@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/jarvis.css">
 </head>
 <body class="is-loading">
   <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
@@ -1066,6 +1067,51 @@
     </div>
     <div id="dossier-body" class="dialog-body"></div>
   </dialog>
+
+  <!-- J.A.R.V.I.S. Prebuilt Portfolio Assistant -->
+  <button
+    id="jarvis-launcher"
+    type="button"
+    class="jarvis-launcher"
+    aria-expanded="false"
+    aria-controls="jarvis-panel"
+    aria-label="Open J.A.R.V.I.S. assistant"
+  >
+    <span class="jarvis-orb" aria-hidden="true"></span>
+    <span class="jarvis-launcher-label">J.A.R.V.I.S.</span>
+  </button>
+
+  <section
+    id="jarvis-panel"
+    class="jarvis-panel"
+    role="dialog"
+    aria-label="J.A.R.V.I.S. assistant"
+    hidden
+  >
+    <header class="jarvis-head">
+      <div class="jarvis-head-info">
+        <span class="jarvis-orb" aria-hidden="true"></span>
+        <div>
+          <div class="jarvis-title">J.A.R.V.I.S.</div>
+          <div class="jarvis-status">MK-S Briefing Online</div>
+        </div>
+      </div>
+      <button id="jarvis-close" type="button" class="jarvis-close" aria-label="Close J.A.R.V.I.S. assistant">✕</button>
+    </header>
+    <div id="jarvis-messages" class="jarvis-messages" aria-live="polite"></div>
+    <div id="jarvis-chips" class="jarvis-chips" aria-label="Prebuilt questions about Saifulhaq"></div>
+    <form id="jarvis-form" class="jarvis-form">
+      <input
+        id="jarvis-input"
+        type="text"
+        class="jarvis-input"
+        placeholder="Ask about projects, AWS, contact…"
+        autocomplete="off"
+        aria-label="Ask J.A.R.V.I.S. a question"
+      >
+      <button type="submit" class="jarvis-send">Ask</button>
+    </form>
+  </section>
 
   <script type="module" src="js/app.js"></script>
   <script type="module" src="js/contact.js"></script>

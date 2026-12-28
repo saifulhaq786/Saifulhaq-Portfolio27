@@ -11,6 +11,7 @@ import { PROJECTS } from "./data.js";
 import { initAmbientEmbers } from "./embers.js";
 import { initHeroTilt } from "./hero-tilt.js";
 import { initIronManScrollBg } from "./ironman-bg.js";
+import { initJarvis } from "./jarvis.js";
 import { initSparkCursor } from "./sparks.js";
 
 function showToast(message) {
@@ -414,4 +415,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectsAndDossier();
   initCopyButtons();
   initActiveSectionSpy();
+  initJarvis();
 });
