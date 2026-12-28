@@ -48,42 +48,19 @@
         class="mjolnir-btn"
         disabled
         aria-disabled="true"
-        aria-label="Click Thor's hammer Mjolnir to continue with sound"
+        aria-label="Click the Arc Reactor to suit up with sound"
       >
-        <svg class="mjolnir-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="hammerMetal" x1="20" y1="18" x2="100" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F0FCFF"/>
-              <stop offset="42%" stop-color="#B9C7D0"/>
-              <stop offset="78%" stop-color="#768491"/>
-              <stop offset="100%" stop-color="#4A5560"/>
-            </linearGradient>
-            <linearGradient id="hammerGrip" x1="52" y1="54" x2="68" y2="104" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#8C5128"/>
-              <stop offset="50%" stop-color="#5B3116"/>
-              <stop offset="100%" stop-color="#3A1D0C"/>
-            </linearGradient>
-          </defs>
-          <!-- Electric crackles -->
-          <path d="M12 24 L26 30 L18 39 L30 44" stroke="#F0FCFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M108 26 L94 31 L101 40 L90 45" stroke="#FFE082" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M56 8 L61 17 L54 19" stroke="#F0FCFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Wrist strap -->
-          <path d="M54 102 C46 114, 74 114, 66 102" stroke="#C78A52" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <!-- Handle -->
-          <rect x="54" y="54" width="12" height="46" rx="4" fill="url(#hammerGrip)" stroke="#2A1207" stroke-width="2"/>
-          <path d="M54 64 L66 68 M54 74 L66 78 M54 84 L66 88 M54 93 L66 96" stroke="#FFE082" stroke-width="1.6" stroke-opacity="0.65"/>
-          <!-- Pommel cap -->
-          <rect x="51" y="98" width="18" height="7" rx="3" fill="url(#hammerMetal)" stroke="#26313B" stroke-width="2"/>
-          <!-- Hammer head -->
-          <polygon points="24,24 96,24 102,31 102,49 96,56 24,56 18,49 18,31" fill="url(#hammerMetal)" stroke="#26313B" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- Bevel edges & glowing rune strip -->
-          <line x1="25" y1="30" x2="95" y2="30" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
-          <line x1="25" y1="50" x2="95" y2="50" stroke="#2D3741" stroke-opacity="0.8" stroke-width="2"/>
-          <path d="M42 36 L48 44 L54 36 L60 44 L66 36 L72 44 L78 36" stroke="#D9F2F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img
+          class="reactor-pic"
+          src="assets/images/arc-reactor.jpg"
+          alt="Glowing Mark III Arc Reactor"
+          width="512"
+          height="512"
+          decoding="async"
+        >
       </button>
-      <p class="mjolnir-prompt">Click Mjölnir to continue with sound</p>
+      <p id="mjolnir-quote" class="mjolnir-prompt" aria-live="polite">“I am Iron Man.”</p>
+      <p class="mjolnir-sub">“Sometimes you gotta run before you can walk.” · Tap for sound</p>
     </div>
 
     <div id="loader-suit-status" class="loader-suit-status" aria-live="polite">

@@ -128,12 +128,37 @@ function initCaveLoader({ audioCtrl, ironManBg, embers }) {
   const prompt = document.getElementById("loader-prompt");
   const suitStatus = document.getElementById("loader-suit-status");
   const suitText = document.getElementById("loader-suit-text");
+  const starkQuoteEl = document.getElementById("mjolnir-quote");
 
   if (!loader) {
     document.body.classList.remove("is-loading");
     embers.start();
     return { markReady: () => {} };
   }
+
+  const STARK_LINES = [
+    "“I am Iron Man.”",
+    "“Genius, billionaire, playboy, philanthropist.”",
+    "“J.A.R.V.I.S., drop my needle.”",
+    "“Proof that Tony Stark has a heart.”"
+  ];
+  let quoteIndex = 0;
+  const quoteTimer = starkQuoteEl
+    ? setInterval(() => {
+        if (launched) {
+          clearInterval(quoteTimer);
+          return;
+        }
+        quoteIndex = (quoteIndex + 1) % STARK_LINES.length;
+        starkQuoteEl.style.opacity = "0";
+        setTimeout(() => {
+          if (!launched && starkQuoteEl) {
+            starkQuoteEl.textContent = STARK_LINES[quoteIndex];
+            starkQuoteEl.style.opacity = "1";
+          }
+        }, 220);
+      }, 3000)
+    : 0;
 
   const AUTO_ENTER_MS = 10000;
   let modelReady = false;
@@ -194,6 +219,7 @@ function initCaveLoader({ audioCtrl, ironManBg, embers }) {
     if (!modelReady || launched) return;
     launched = true;
     clearInterval(labelTimer);
+    clearInterval(quoteTimer);
     clearTimeout(autoLaunchTimer);
 
     if (withSound) {

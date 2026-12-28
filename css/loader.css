@@ -255,7 +255,7 @@ body.is-loading .hud-stage-pill {
   50% { opacity: 1; transform: scale(1.15); }
 }
 
-/* Clickable Thor Hammer (Mjölnir) action */
+/* Clickable Arc Reactor image button */
 .mjolnir-wrap {
   display: flex;
   flex-direction: column;
@@ -268,19 +268,20 @@ body.is-loading .hud-stage-pill {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(106px, 24vw, 142px);
-  height: clamp(106px, 24vw, 142px);
+  width: clamp(112px, 24vw, 148px);
+  height: clamp(112px, 24vw, 148px);
+  padding: 0;
   border-radius: 50%;
+  overflow: hidden;
   border: 2px solid rgba(255, 224, 130, 0.72);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(240, 252, 255, 0.28) 0%, rgba(255, 159, 67, 0.18) 52%, rgba(26, 8, 5, 0.74) 100%);
+  background: #090404;
   box-shadow:
     0 0 36px rgba(217, 242, 247, 0.35),
     0 0 60px rgba(255, 159, 67, 0.25),
     inset 0 0 24px rgba(240, 252, 255, 0.18);
   cursor: pointer;
-  animation: hammerFloat 2.6s ease-in-out infinite;
-  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 220ms ease, box-shadow 220ms ease;
+  animation: reactorPulse 2.8s ease-in-out infinite;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .mjolnir-btn:disabled {
@@ -293,16 +294,16 @@ body.is-loading .hud-stage-pill {
 
 .mjolnir-btn:not(:disabled):hover {
   animation: none;
-  transform: scale(1.1) rotate(-14deg);
+  transform: scale(1.08);
   border-color: #F0FCFF;
   box-shadow:
-    0 0 48px rgba(240, 252, 255, 0.62),
-    0 0 82px rgba(255, 224, 130, 0.44),
-    inset 0 0 30px rgba(240, 252, 255, 0.32);
+    0 0 48px rgba(240, 252, 255, 0.66),
+    0 0 84px rgba(255, 224, 130, 0.42),
+    inset 0 0 30px rgba(240, 252, 255, 0.3);
 }
 
 .mjolnir-btn:not(:disabled):active {
-  transform: scale(0.95) rotate(10deg);
+  transform: scale(0.95);
 }
 
 .mjolnir-btn:focus-visible {
@@ -310,26 +311,59 @@ body.is-loading .hud-stage-pill {
   outline-offset: 6px;
 }
 
-.mjolnir-svg {
-  width: 68%;
-  height: 68%;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+.reactor-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes hammerFloat {
-  0%, 100% { transform: translateY(0) rotate(-6deg); }
-  50% { transform: translateY(-7px) rotate(4deg); }
+.mjolnir-btn:not(:disabled):hover .reactor-pic {
+  transform: scale(1.25) rotate(12deg);
+}
+
+@keyframes reactorPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 32px rgba(217, 242, 247, 0.32),
+      0 0 54px rgba(255, 159, 67, 0.2),
+      inset 0 0 22px rgba(240, 252, 255, 0.16);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow:
+      0 0 48px rgba(217, 242, 247, 0.56),
+      0 0 76px rgba(255, 196, 102, 0.32),
+      inset 0 0 28px rgba(240, 252, 255, 0.26);
+  }
 }
 
 .mjolnir-prompt {
   font-family: var(--font-mono);
-  font-size: clamp(0.68rem, 0.62rem + 0.25vw, 0.8rem);
+  font-size: clamp(0.7rem, 0.64rem + 0.25vw, 0.84rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #FFE082;
   text-align: center;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  min-height: 1.4em;
+  transition: opacity 260ms ease;
+}
+
+.mjolnir-sub {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.58rem + 0.2vw, 0.72rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ice-bright);
+  opacity: 0.9;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.68);
 }
 
 /* Silky GPU-driven 10s countdown bar */
